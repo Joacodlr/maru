@@ -49,6 +49,10 @@ const CONFIG = {
   ],
   letterSignoff: "",
 
+  // SEPT 21 TAB — the yellow flowers page
+  septTitle: "sept 21",
+  septNote: "srry for not being there",
+
   // 50 THINGS I LOVE ABOUT YOU — edit any line, keep them short and sweet.
   reasons: [
     "The way you laugh before you even finish the joke.",
@@ -341,6 +345,91 @@ body{
 .meaning h3{ font-family:var(--serif); font-weight:500; margin:0 0 8px; color:var(--gold-soft); font-size:1.15rem; }
 .meaning p{ margin:0; line-height:1.7; color:#ece1cf; font-size:.98rem; font-style:italic; }
 
+/* ---------- tabs ---------- */
+.tabs{ display:flex; justify-content:center; gap:12px; margin:-12px 0 32px; flex-wrap:wrap; }
+.tab{
+  font-family:var(--script); font-size:1.3rem; padding:8px 24px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(244,216,168,.3); background:rgba(255,255,255,.05); color:var(--gold-soft);
+  transition:background .3s ease, color .3s ease, box-shadow .3s ease, transform .2s ease;
+}
+.tab:hover{ transform:translateY(-2px); }
+.tab.active{
+  background:linear-gradient(135deg,#ffe066,#f7b500); color:#4a2a05; border-color:transparent;
+  box-shadow:0 8px 26px rgba(255,200,60,.4);
+}
+.tab.sept-tab:not(.active){ animation:invite 2.6s ease-in-out infinite; }
+@keyframes invite{ 0%,100%{ box-shadow:0 0 0 rgba(255,210,63,0);} 50%{ box-shadow:0 0 22px rgba(255,210,63,.55);} }
+
+/* ---------- sept 21: yellow flowers ---------- */
+.sept{
+  position:relative; overflow:hidden; border-radius:28px;
+  min-height:clamp(640px,88vh,880px); padding:clamp(30px,4vw,50px) 16px 0;
+  display:flex; flex-direction:column; align-items:center;
+  background:linear-gradient(180deg,#9fb4f0 0%,#c8b8ec 20%,#f6c1cf 45%,#ffd6a5 70%,#ffe9b8 100%);
+  border:1px solid rgba(255,230,170,.45); box-shadow:0 30px 70px rgba(0,0,0,.45);
+  animation:septIn .9s ease both;
+}
+@keyframes septIn{ from{ opacity:0; transform:translateY(20px);} to{ opacity:1; transform:none;} }
+.sept-sun{
+  position:absolute; left:50%; top:34%; width:min(110vw,720px); aspect-ratio:1; border-radius:50%;
+  transform:translate(-50%,-50%); pointer-events:none;
+  background:radial-gradient(circle, rgba(255,250,215,.95) 0%, rgba(255,230,140,.6) 22%, rgba(255,205,120,.2) 48%, transparent 68%);
+  animation:sunPulse 7s ease-in-out infinite;
+}
+@keyframes sunPulse{ 0%,100%{ opacity:.85; transform:translate(-50%,-50%) scale(1);} 50%{ opacity:1; transform:translate(-50%,-50%) scale(1.06);} }
+.cloud{
+  position:absolute; left:-220px; width:150px; height:36px; border-radius:50px;
+  background:rgba(255,255,255,.72); filter:blur(1.5px); animation:cloudDrift linear infinite;
+}
+.cloud::before,.cloud::after{ content:""; position:absolute; background:inherit; border-radius:50%; }
+.cloud::before{ width:52%; height:190%; left:14%; bottom:22%; }
+.cloud::after{ width:38%; height:150%; right:14%; bottom:26%; }
+@keyframes cloudDrift{ from{ transform:translateX(0);} to{ transform:translateX(1600px);} }
+.glint{ position:absolute; border-radius:50%; background:#fff; box-shadow:0 0 8px #fff; animation:twinkle var(--tw,4s) ease-in-out infinite; }
+
+.meadow{ position:absolute; left:0; right:0; bottom:0; width:100%; height:34%; z-index:1; }
+.meadow .mf{ animation:twinkle 5s ease-in-out infinite; }
+
+.sept-head{ position:relative; z-index:3; text-align:center; }
+.sept-head h2{
+  font-family:var(--script); font-weight:700; font-size:clamp(3.2rem,11vw,5.6rem); margin:0; line-height:1;
+  color:#fff; text-shadow:0 2px 0 rgba(214,140,40,.35), 0 6px 34px rgba(255,190,70,.9);
+}
+.sept-head p{ font-family:var(--serif); font-style:italic; font-size:clamp(1.1rem,2.8vw,1.4rem); color:#7a4b22; margin:10px 0 0; }
+
+.bouquet-svg{
+  position:relative; z-index:2; display:block; width:min(100%,540px); height:auto; margin-top:auto;
+  filter:drop-shadow(0 22px 30px rgba(120,60,20,.28));
+}
+.bouquet{ transform-origin:300px 650px; animation:sway 7s ease-in-out infinite; }
+@keyframes sway{ 0%,100%{ transform:rotate(-1.2deg);} 50%{ transform:rotate(1.2deg);} }
+.bloom{ transform-box:fill-box; transform-origin:center; animation:bloom 1.3s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes bloom{ from{ opacity:0; transform:scale(0) rotate(-50deg);} to{ opacity:1; transform:scale(1) rotate(0);} }
+.stem{ stroke-dasharray:1; stroke-dashoffset:1; animation:grow 1.2s ease-out forwards; }
+@keyframes grow{ to{ stroke-dashoffset:0; } }
+.sunflower-spin{ transform-box:fill-box; transform-origin:center; animation:slowspin 40s linear infinite; }
+@keyframes slowspin{ to{ transform:rotate(360deg);} }
+
+.fall-petal{
+  position:absolute; top:-30px; z-index:4; pointer-events:none;
+  width:var(--s); height:calc(var(--s) * .7); border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,#fff6b0,#ffc928); opacity:.92;
+  animation:petalFall var(--d) linear infinite; animation-delay:var(--delay);
+}
+@keyframes petalFall{
+  0%{ transform:translate(0,0) rotate(0); }
+  25%{ transform:translate(var(--dx),230px) rotate(130deg); }
+  50%{ transform:translate(0,470px) rotate(250deg); }
+  75%{ transform:translate(var(--dx),700px) rotate(380deg); }
+  100%{ transform:translate(0,940px) rotate(500deg); }
+}
+
+.butterfly{ position:absolute; z-index:4; width:38px; pointer-events:none; animation:var(--fly) 16s ease-in-out infinite; }
+.butterfly .wing{ transform-origin:0px 0px; animation:flap .28s ease-in-out infinite alternate; }
+@keyframes flap{ from{ transform:scaleX(1);} to{ transform:scaleX(.2);} }
+@keyframes flyA{ 0%,100%{ transform:translate(0,0) rotate(8deg);} 25%{ transform:translate(140px,-70px) rotate(-6deg);} 50%{ transform:translate(230px,30px) rotate(10deg);} 75%{ transform:translate(90px,80px) rotate(-8deg);} }
+@keyframes flyB{ 0%,100%{ transform:translate(0,0) rotate(-8deg);} 25%{ transform:translate(-120px,60px) rotate(6deg);} 50%{ transform:translate(-210px,-20px) rotate(-10deg);} 75%{ transform:translate(-80px,-80px) rotate(8deg);} }
+
 /* ---------- responsive ---------- */
 @media (max-width:860px){
   .grid{ grid-template-columns:1fr; grid-template-areas:"player" "photos" "letter"; }
@@ -356,6 +445,8 @@ body{
 @media (prefers-reduced-motion: reduce){
   .envelope,.orb,.star,.hint .arrow{ animation:none !important; }
   .disc{ animation:none !important; }
+  .sept,.sept-sun,.cloud,.glint,.bouquet,.bloom,.sunflower-spin,.fall-petal,.butterfly,.butterfly .wing,.meadow .mf,.tab{ animation:none !important; }
+  .stem{ animation:none !important; stroke-dashoffset:0; }
 }
 `;
 
@@ -526,12 +617,401 @@ function AudioPlayer() {
 }
 
 /* ============================================================================
+   SEPT 21 — YELLOW FLOWERS
+============================================================================ */
+type Bloom = {
+  kind: "sun" | "daisy" | "tulip";
+  x: number;
+  y: number;
+  r: number;
+  d: number; // animation delay (s)
+};
+
+// drawn back-to-front, in a 600 x 680 canvas
+const BLOOMS: Bloom[] = [
+  { kind: "tulip", x: 300, y: 125, r: 48, d: 1.0 },
+  { kind: "tulip", x: 140, y: 225, r: 42, d: 1.15 },
+  { kind: "tulip", x: 462, y: 215, r: 44, d: 1.25 },
+  { kind: "daisy", x: 222, y: 172, r: 40, d: 0.8 },
+  { kind: "daisy", x: 380, y: 166, r: 42, d: 0.9 },
+  { kind: "daisy", x: 116, y: 345, r: 33, d: 1.3 },
+  { kind: "daisy", x: 486, y: 340, r: 35, d: 1.4 },
+  { kind: "sun", x: 190, y: 292, r: 60, d: 0.45 },
+  { kind: "sun", x: 412, y: 286, r: 62, d: 0.55 },
+  { kind: "daisy", x: 226, y: 404, r: 31, d: 0.7 },
+  { kind: "daisy", x: 374, y: 404, r: 31, d: 0.75 },
+  { kind: "sun", x: 300, y: 392, r: 44, d: 0.35 },
+  { kind: "sun", x: 300, y: 238, r: 80, d: 0.2 },
+];
+
+const BABYS_BREATH = [
+  [252, 312], [350, 318], [160, 250], [440, 245], [266, 452], [336, 452],
+  [196, 442], [406, 442], [300, 172], [150, 405], [452, 402], [258, 110], [344, 108],
+];
+
+const STEM_BASE_Y = 640;
+
+function stemGeometry(x: number, y: number) {
+  const bx = 300 + (x - 300) * 0.12;
+  const cx = (x + bx) / 2 + (x - 300) * 0.18;
+  const cy = (y + STEM_BASE_Y) / 2;
+  return { bx, cx, cy, d: `M${bx},${STEM_BASE_Y} Q${cx},${cy} ${x},${y}` };
+}
+
+// point t (0..1) along a stem, measured from the base
+function stemPoint(x: number, y: number, t: number) {
+  const { bx, cx, cy } = stemGeometry(x, y);
+  const u = 1 - t;
+  return {
+    px: u * u * bx + 2 * u * t * cx + t * t * x,
+    py: u * u * STEM_BASE_Y + 2 * u * t * cy + t * t * y,
+  };
+}
+
+const petalPath = (len: number) =>
+  `M0,0 C${len * 0.28},${-len * 0.3} ${len * 0.2},${-len * 0.85} 0,${-len} C${-len * 0.2},${-len * 0.85} ${-len * 0.28},${-len * 0.3} 0,0Z`;
+
+function Sunflower({ r }: { r: number }) {
+  const n = 22;
+  const step = 360 / n;
+  const seedCount = 70;
+  const spread = (r * 0.36) / Math.sqrt(seedCount);
+  return (
+    <g className="sunflower-spin">
+      {Array.from({ length: n }, (_, i) => (
+        <path
+          key={`b${i}`}
+          d={petalPath(r)}
+          fill="url(#sunBack)"
+          transform={`rotate(${i * step + step / 2})`}
+        />
+      ))}
+      {Array.from({ length: n }, (_, i) => (
+        <path
+          key={`f${i}`}
+          d={petalPath(r * 0.86)}
+          fill="url(#sunFront)"
+          transform={`rotate(${i * step})`}
+        />
+      ))}
+      <circle r={r * 0.4} fill="url(#sunCenter)" />
+      {Array.from({ length: seedCount }, (_, k) => {
+        const a = (k * 137.5 * Math.PI) / 180;
+        const rad = spread * Math.sqrt(k);
+        return (
+          <circle
+            key={`s${k}`}
+            cx={Math.cos(a) * rad}
+            cy={Math.sin(a) * rad}
+            r={r * 0.022 + 0.6}
+            fill={k % 2 ? "#2e1a0a" : "#6b3d17"}
+          />
+        );
+      })}
+    </g>
+  );
+}
+
+function Daisy({ r }: { r: number }) {
+  const n = 14;
+  return (
+    <g>
+      {Array.from({ length: n }, (_, i) => (
+        <ellipse
+          key={i}
+          cx={0}
+          cy={-r * 0.55}
+          rx={r * 0.2}
+          ry={r * 0.48}
+          fill="url(#daisyPetal)"
+          stroke="#e9b100"
+          strokeWidth={0.6}
+          transform={`rotate(${(i * 360) / n})`}
+        />
+      ))}
+      <circle r={r * 0.3} fill="url(#daisyCenter)" />
+      <circle cx={-r * 0.08} cy={-r * 0.09} r={r * 0.09} fill="#fff" opacity={0.35} />
+    </g>
+  );
+}
+
+function Tulip({ r: s }: { r: number }) {
+  return (
+    <g>
+      <ellipse cx={0} cy={-s * 0.55} rx={s * 0.32} ry={s * 0.52} fill="#e6a800" />
+      <path
+        d={`M0,${s * 0.05} C${-s * 0.5},0 ${-s * 0.56},${-s * 0.75} ${-s * 0.22},${-s * 1.02} C${-s * 0.05},${-s * 0.7} ${s * 0.12},${-s * 0.3} 0,${s * 0.05}Z`}
+        fill="url(#tulipA)"
+      />
+      <path
+        d={`M0,${s * 0.05} C${s * 0.5},0 ${s * 0.56},${-s * 0.75} ${s * 0.22},${-s * 1.02} C${s * 0.05},${-s * 0.7} ${-s * 0.12},${-s * 0.3} 0,${s * 0.05}Z`}
+        fill="url(#tulipB)"
+      />
+      <path
+        d={`M0,${s * 0.05} C${-s * 0.34},${-s * 0.1} ${-s * 0.3},${-s * 0.8} 0,${-s * 0.95} C${s * 0.3},${-s * 0.8} ${s * 0.34},${-s * 0.1} 0,${s * 0.05}Z`}
+        fill="url(#tulipC)"
+      />
+    </g>
+  );
+}
+
+function Leaf({ x, y, angle, scale = 1, delay }: { x: number; y: number; angle: number; scale?: number; delay: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
+      <g className="bloom" style={{ animationDelay: `${delay}s` }}>
+        <path d="M0,0 C10,-13 30,-15 48,0 C30,13 10,11 0,0Z" fill="url(#leaf)" />
+        <path d="M3,0 L42,0" stroke="#3d7a2c" strokeWidth={1} opacity={0.6} />
+      </g>
+    </g>
+  );
+}
+
+function Bouquet() {
+  return (
+    <svg className="bouquet-svg" viewBox="0 0 600 680" aria-label="A bouquet of yellow flowers" role="img">
+      <defs>
+        <linearGradient id="sunBack" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#e08e00" />
+          <stop offset="1" stopColor="#ffc21a" />
+        </linearGradient>
+        <linearGradient id="sunFront" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#f7b500" />
+          <stop offset="1" stopColor="#ffe45c" />
+        </linearGradient>
+        <radialGradient id="sunCenter">
+          <stop offset="0" stopColor="#8a5522" />
+          <stop offset=".7" stopColor="#4a2a10" />
+          <stop offset="1" stopColor="#2e1a0a" />
+        </radialGradient>
+        <linearGradient id="daisyPetal" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#ffd43b" />
+          <stop offset="1" stopColor="#fff5b0" />
+        </linearGradient>
+        <radialGradient id="daisyCenter">
+          <stop offset="0" stopColor="#ffb347" />
+          <stop offset="1" stopColor="#d97200" />
+        </radialGradient>
+        <linearGradient id="tulipA" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#f0a800" />
+          <stop offset="1" stopColor="#ffd84d" />
+        </linearGradient>
+        <linearGradient id="tulipB" x1="1" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#f5b800" />
+          <stop offset="1" stopColor="#ffe98a" />
+        </linearGradient>
+        <linearGradient id="tulipC" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#ffc400" />
+          <stop offset="1" stopColor="#fff2a8" />
+        </linearGradient>
+        <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#4f8f3a" />
+          <stop offset="1" stopColor="#8cc56a" />
+        </linearGradient>
+        <linearGradient id="paperFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff7ee" />
+          <stop offset="1" stopColor="#f0d6c0" />
+        </linearGradient>
+      </defs>
+
+      <g className="bouquet">
+        {/* back wrapping paper */}
+        <path d="M140,445 Q300,395 460,445 L338,655 L262,655Z" fill="#f7e2cc" />
+        <path d="M140,445 Q300,395 460,445" fill="none" stroke="#e9c9ad" strokeWidth={2} />
+
+        {/* stems */}
+        {BLOOMS.map((b, i) => (
+          <path
+            key={`stem${i}`}
+            className="stem"
+            pathLength={1}
+            d={stemGeometry(b.x, b.y).d}
+            fill="none"
+            stroke="#4f8f3a"
+            strokeWidth={b.kind === "sun" ? 6 : 4}
+            strokeLinecap="round"
+            style={{ animationDelay: `${Math.max(0, b.d - 0.4)}s` }}
+          />
+        ))}
+
+        {/* leaves along the stems */}
+        {BLOOMS.filter((b) => b.x !== 300).map((b, i) => {
+          const { px, py } = stemPoint(b.x, b.y, 0.5);
+          return (
+            <Leaf
+              key={`leaf${i}`}
+              x={px}
+              y={py}
+              angle={b.x < 300 ? 205 : -25}
+              scale={0.9}
+              delay={b.d + 0.2}
+            />
+          );
+        })}
+
+        {/* baby's breath */}
+        {BABYS_BREATH.map(([x, y], i) => (
+          <g key={`bb${i}`} transform={`translate(${x} ${y})`}>
+            <g className="bloom" style={{ animationDelay: `${1.5 + i * 0.05}s` }}>
+              {[[0, 0], [7, -5], [-6, -6], [4, 7], [-7, 5]].map(([dx, dy], j) => (
+                <circle key={j} cx={dx} cy={dy} r={3.4} fill="#fffbe6" opacity={0.95} />
+              ))}
+            </g>
+          </g>
+        ))}
+
+        {/* flower heads */}
+        {BLOOMS.map((b, i) => (
+          <g key={`head${i}`} transform={`translate(${b.x} ${b.y})`}>
+            <g className="bloom" style={{ animationDelay: `${b.d}s` }}>
+              {b.kind === "sun" && <Sunflower r={b.r} />}
+              {b.kind === "daisy" && <Daisy r={b.r} />}
+              {b.kind === "tulip" && <Tulip r={b.r} />}
+            </g>
+          </g>
+        ))}
+
+        {/* big leaves peeking out of the paper */}
+        <Leaf x={250} y={488} angle={205} scale={1.7} delay={0.3} />
+        <Leaf x={350} y={488} angle={-25} scale={1.7} delay={0.3} />
+
+        {/* front wrapping paper */}
+        <path d="M168,470 L268,505 L292,668 L276,668Z" fill="#f3d2bf" />
+        <path d="M432,470 L332,505 L308,668 L324,668Z" fill="#f3d2bf" />
+        <path d="M205,490 Q300,468 395,490 L322,668 L278,668Z" fill="url(#paperFront)" />
+        <path d="M300,480 L300,668" stroke="#ecd0b8" strokeWidth={1.5} />
+
+        {/* ribbon */}
+        <path d="M300,565 C268,538 240,548 246,567 C252,586 280,580 300,565Z" fill="#e4879b" />
+        <path d="M300,565 C332,538 360,548 354,567 C348,586 320,580 300,565Z" fill="#e4879b" />
+        <path d="M296,568 L276,618 L289,611 L297,623Z" fill="#c9657d" />
+        <path d="M304,568 L324,618 L311,611 L303,623Z" fill="#c9657d" />
+        <circle cx={300} cy={566} r={8} fill="#d8728a" />
+      </g>
+    </svg>
+  );
+}
+
+function Butterfly({ style, fly }: { style: React.CSSProperties; fly: string }) {
+  return (
+    <div className="butterfly" style={{ ...style, ["--fly" as string]: fly }} aria-hidden="true">
+      <svg viewBox="-20 -16 40 32">
+        <g className="wing">
+          <path d="M0,0 C-6,-16 -20,-16 -18,-4 C-17,2 -8,2 0,0Z" fill="#ffd23f" />
+          <path d="M0,0 C-10,4 -16,12 -9,14 C-4,15 -1,7 0,0Z" fill="#f7b500" />
+          <path d="M0,0 C6,-16 20,-16 18,-4 C17,2 8,2 0,0Z" fill="#ffd23f" />
+          <path d="M0,0 C10,4 16,12 9,14 C4,15 1,7 0,0Z" fill="#f7b500" />
+        </g>
+        <ellipse cx={0} cy={2} rx={1.6} ry={8} fill="#4a2a10" />
+        <path d="M0,-6 C-2,-11 -4,-13 -6,-14 M0,-6 C2,-11 4,-13 6,-14" stroke="#4a2a10" strokeWidth={0.8} fill="none" />
+      </svg>
+    </div>
+  );
+}
+
+function SeptFlowers() {
+  const petals = useRef(
+    Array.from({ length: 22 }, () => ({
+      left: Math.random() * 100,
+      size: Math.random() * 8 + 9,
+      dur: (Math.random() * 8 + 10).toFixed(1) + "s",
+      delay: (-Math.random() * 18).toFixed(1) + "s",
+      dx: (Math.random() * 80 - 40).toFixed(0) + "px",
+    })),
+  ).current;
+
+  const glints = useRef(
+    Array.from({ length: 16 }, () => ({
+      left: Math.random() * 100,
+      top: Math.random() * 45,
+      size: Math.random() * 2 + 1.5,
+      tw: (Math.random() * 3 + 2.5).toFixed(1) + "s",
+    })),
+  ).current;
+
+  const meadowFlowers = useRef(
+    Array.from({ length: 70 }, () => ({
+      x: Math.random() * 1200,
+      y: 200 + Math.random() * 95,
+      r: Math.random() * 3 + 2.5,
+      delay: (Math.random() * 5).toFixed(1) + "s",
+    })),
+  ).current;
+
+  return (
+    <section className="sept">
+      <div className="sept-sun" aria-hidden="true" />
+      <div className="cloud" style={{ top: "12%", animationDuration: "80s", animationDelay: "-20s" }} aria-hidden="true" />
+      <div className="cloud" style={{ top: "26%", animationDuration: "110s", animationDelay: "-70s", transform: "scale(.7)" }} aria-hidden="true" />
+      <div className="cloud" style={{ top: "6%", animationDuration: "95s", animationDelay: "-45s" }} aria-hidden="true" />
+      {glints.map((g, i) => (
+        <span
+          key={i}
+          className="glint"
+          aria-hidden="true"
+          style={{ left: `${g.left}%`, top: `${g.top}%`, width: g.size, height: g.size, ["--tw" as string]: g.tw }}
+        />
+      ))}
+
+      <svg className="meadow" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#9fd27a" />
+            <stop offset="1" stopColor="#5f9e4a" />
+          </linearGradient>
+        </defs>
+        <path d="M0,120 C200,60 400,140 600,100 C800,60 1000,130 1200,90 L1200,300 L0,300Z" fill="#c5e09a" />
+        <path d="M0,190 C250,130 450,210 700,170 C900,140 1050,190 1200,160 L1200,300 L0,300Z" fill="url(#grass)" />
+        {meadowFlowers.map((f, i) => (
+          <circle
+            key={i}
+            className="mf"
+            cx={f.x}
+            cy={f.y}
+            r={f.r}
+            fill={i % 3 ? "#ffd23f" : "#fff6c2"}
+            style={{ animationDelay: f.delay }}
+          />
+        ))}
+      </svg>
+
+      <div className="sept-head">
+        <h2>{CONFIG.septTitle}</h2>
+        <p>
+          {CONFIG.septNote} ♥
+        </p>
+      </div>
+
+      <Bouquet />
+
+      {petals.map((p, i) => (
+        <span
+          key={i}
+          className="fall-petal"
+          aria-hidden="true"
+          style={{
+            left: `${p.left}%`,
+            ["--s" as string]: `${p.size}px`,
+            ["--d" as string]: p.dur,
+            ["--delay" as string]: p.delay,
+            ["--dx" as string]: p.dx,
+          }}
+        />
+      ))}
+
+      <Butterfly style={{ left: "10%", top: "42%" }} fly="flyA" />
+      <Butterfly style={{ right: "12%", top: "30%" }} fly="flyB" />
+    </section>
+  );
+}
+
+/* ============================================================================
    MAIN APP
 ============================================================================ */
 const OPEN_THRESHOLD = 110; // px you must drag upward to open
 
 export default function App() {
   const [opened, setOpened] = useState(false);
+  const [tab, setTab] = useState<"letter" | "sept">("letter");
   const [dragY, setDragY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const drag = useRef({ startY: 0, active: false, moved: 0 });
@@ -651,7 +1131,32 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid">
+          <div className="tabs" role="tablist">
+            <button
+              role="tab"
+              aria-selected={tab === "letter"}
+              className={`tab ${tab === "letter" ? "active" : ""}`}
+              onClick={() => setTab("letter")}
+            >
+              the letter ♥
+            </button>
+            <button
+              role="tab"
+              aria-selected={tab === "sept"}
+              className={`tab sept-tab ${tab === "sept" ? "active" : ""}`}
+              onClick={() => setTab("sept")}
+            >
+              {CONFIG.septTitle} ✿
+            </button>
+          </div>
+
+          {tab === "sept" && <SeptFlowers />}
+
+          {/* kept mounted while hidden so the song keeps playing */}
+          <div
+            className="grid"
+            style={tab === "letter" ? undefined : { display: "none" }}
+          >
             {/* PHOTOS (left) */}
             <div className="col-photos">
               {CONFIG.photos.map((p, i) => (
